@@ -1,0 +1,1265 @@
+
+raw/LeonidaLoader.elf:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000008820 <main>:
+    8820:      	push	rbp
+    8821:      	mov	rbp, rsp
+    8824:      	push	r15
+    8826:      	push	r14
+    8828:      	push	r13
+    882a:      	push	r12
+    882c:      	push	rbx
+    882d:      	sub	rsp, 0x3d8
+    8834:      	vmovaps	xmm0, xmmword ptr [rip + 0x56e4] # 0xdf20 <mdbg_memop.privcaps+0x20>
+    883c:      	lea	rdi, [rbp - 0x2f0]
+    8843:      	lea	rcx, [rbp - 0x3f0]
+    884a:      	mov	esi, 0x4
+    884f:      	xor	edx, edx
+    8851:      	xor	r8d, r8d
+    8854:      	xor	r9d, r9d
+    8857:      	mov	qword ptr [rbp - 0x3f0], 0x0
+    8862:      	vmovaps	xmmword ptr [rbp - 0x2f0], xmm0
+    886a:      	call	qword ptr [rip + 0x4208] # 0xca78 <write+0xca78>
+    8870:      	test	eax, eax
+    8872:      	mov	rax, qword ptr [rbp - 0x3f0]
+    8879:      	sete	cl
+    887c:      	test	rax, rax
+    887f:      	setne	dl
+    8882:      	and	dl, cl
+    8884:      	cmp	dl, 0x1
+    8887:      	jne	0x88e7 <main+0xc7>
+    8889:      	mov	rdi, rax
+    888c:      	shr	rdi, 0x2
+    8890:      	add	rdi, rax
+    8893:      	mov	qword ptr [rbp - 0x3f0], rdi
+    889a:      	call	qword ptr [rip + 0x41e0] # 0xca80 <write+0xca80>
+    88a0:      	mov	rbx, rax
+    88a3:      	test	rax, rax
+    88a6:      	je	0x88de <main+0xbe>
+    88a8:      	lea	rdi, [rbp - 0x2f0]
+    88af:      	lea	rcx, [rbp - 0x3f0]
+    88b6:      	mov	esi, 0x4
+    88bb:      	mov	rdx, rbx
+    88be:      	xor	r8d, r8d
+    88c1:      	xor	r9d, r9d
+    88c4:      	call	qword ptr [rip + 0x41ae] # 0xca78 <write+0xca78>
+    88ca:      	test	eax, eax
+    88cc:      	jne	0x88de <main+0xbe>
+    88ce:      	mov	r12, qword ptr [rbp - 0x3f0]
+    88d5:      	cmp	r12, 0x440
+    88dc:      	jae	0x8957 <main+0x137>
+    88de:      	mov	rdi, rbx
+    88e1:      	call	qword ptr [rip + 0x41a1] # 0xca88 <write+0xca88>
+    88e7:      	mov	dword ptr [rip + 0xe0047], 0xffffffff # 0xe8938 <PID>
+    88f1:      	lea	rdi, [rip + 0x4596]     # 0xce8e <write+0xce8e>
+    88f8:      	lea	rsi, [rip + 0x4477]     # 0xcd76 <write+0xcd76>
+    88ff:      	call	qword ptr [rip + 0x418b] # 0xca90 <write+0xca90>
+    8905:      	mov	ebx, 0x1
+    890a:      	test	rax, rax
+    890d:      	je	0x8943 <main+0x123>
+    890f:      	lea	rdi, [rip + 0x47ea]     # 0xd100 <write+0xd100>
+    8916:      	mov	esi, 0x10
+    891b:      	mov	edx, 0x1
+    8920:      	mov	rcx, rax
+    8923:      	mov	r14, rax
+    8926:      	call	qword ptr [rip + 0x416c] # 0xca98 <write+0xca98>
+    892c:      	mov	edi, 0xa
+    8931:      	mov	rsi, r14
+    8934:      	call	qword ptr [rip + 0x4166] # 0xcaa0 <write+0xcaa0>
+    893a:      	mov	rdi, r14
+    893d:      	call	qword ptr [rip + 0x4165] # 0xcaa8 <write+0xcaa8>
+    8943:      	mov	eax, ebx
+    8945:      	add	rsp, 0x3d8
+    894c:      	pop	rbx
+    894d:      	pop	r12
+    894f:      	pop	r13
+    8951:      	pop	r14
+    8953:      	pop	r15
+    8955:      	pop	rbp
+    8956:      	ret
+    8957:      	xor	r13d, r13d
+    895a:      	mov	dword ptr [rbp - 0x30], 0xffffffff
+    8961:      	jmp	0x8980 <main+0x160>
+    8963:      	nop	word ptr cs:[rax + rax]
+    8970:      	lea	rax, [r13 + r14 + 0x440]
+    8978:      	add	r13, r14
+    897b:      	cmp	rax, r12
+    897e:      	ja	0x89b2 <main+0x192>
+    8980:      	movsxd	r14, dword ptr [rbx + r13]
+    8984:      	cmp	r14, 0x440
+    898b:      	jl	0x89b2 <main+0x192>
+    898d:      	lea	r15, [rbx + r13]
+    8991:      	lea	rsi, [rip + 0x4855]     # 0xd1ed <write+0xd1ed>
+    8998:      	lea	rdi, [r15 + 0x1bf]
+    899f:      	call	qword ptr [rip + 0x410b] # 0xcab0 <write+0xcab0>
+    89a5:      	test	eax, eax
+    89a7:      	jne	0x8970 <main+0x150>
+    89a9:      	mov	eax, dword ptr [r15 + 0x48]
+    89ad:      	mov	dword ptr [rbp - 0x30], eax
+    89b0:      	jmp	0x8970 <main+0x150>
+    89b2:      	mov	rdi, rbx
+    89b5:      	call	qword ptr [rip + 0x40cd] # 0xca88 <write+0xca88>
+    89bb:      	mov	eax, dword ptr [rbp - 0x30]
+    89be:      	mov	dword ptr [rip + 0xdff74], eax # 0xe8938 <PID>
+    89c4:      	test	eax, eax
+    89c6:      	js	0x88f1 <main+0xd1>
+    89cc:      	mov	edi, 0x2
+    89d1:      	mov	esi, 0x1
+    89d6:      	xor	edx, edx
+    89d8:      	mov	ebx, 0x2
+    89dd:      	call	qword ptr [rip + 0x40d5] # 0xcab8 <write+0xcab8>
+    89e3:      	mov	dword ptr [rip + 0xdf633], eax # 0xe801c <g_sock>
+    89e9:      	test	eax, eax
+    89eb:      	js	0x8a2b <main+0x20b>
+    89ed:      	vxorps	xmm0, xmm0, xmm0
+    89f1:      	lea	rsi, [rbp - 0x2f0]
+    89f8:      	mov	edi, eax
+    89fa:      	mov	edx, 0x10
+    89ff:      	vmovaps	xmmword ptr [rbp - 0x2f0], xmm0
+    8a07:      	mov	byte ptr [rbp - 0x2ef], 0x2
+    8a0e:      	mov	word ptr [rbp - 0x2ee], 0xe802
+    8a17:      	mov	dword ptr [rbp - 0x2ec], 0x100007f
+    8a21:      	call	qword ptr [rip + 0x4099] # 0xcac0 <write+0xcac0>
+    8a27:      	test	eax, eax
+    8a29:      	je	0x8a59 <main+0x239>
+    8a2b:      	lea	rdi, [rip + 0x445c]     # 0xce8e <write+0xce8e>
+    8a32:      	lea	rsi, [rip + 0x433d]     # 0xcd76 <write+0xcd76>
+    8a39:      	call	qword ptr [rip + 0x4051] # 0xca90 <write+0xca90>
+    8a3f:      	test	rax, rax
+    8a42:      	je	0x8943 <main+0x123>
+    8a48:      	lea	rdi, [rip + 0x425b]     # 0xccaa <write+0xccaa>
+    8a4f:      	mov	esi, 0x33
+    8a54:      	jmp	0x891b <main+0xfb>
+    8a59:      	mov	ecx, dword ptr [rip + 0xdfed9] # 0xe8938 <PID>
+    8a5f:      	lea	rdx, [rip + 0x418e]     # 0xcbf4 <write+0xcbf4>
+    8a66:      	lea	rdi, [rbp - 0x3f0]
+    8a6d:      	mov	esi, 0x100
+    8a72:      	xor	eax, eax
+    8a74:      	call	qword ptr [rip + 0x404e] # 0xcac8 <write+0xcac8>
+    8a7a:      	lea	rdi, [rip + 0x440d]     # 0xce8e <write+0xce8e>
+    8a81:      	lea	rsi, [rip + 0x42ee]     # 0xcd76 <write+0xcd76>
+    8a88:      	call	qword ptr [rip + 0x4002] # 0xca90 <write+0xca90>
+    8a8e:      	test	rax, rax
+    8a91:      	je	0x8abd <main+0x29d>
+    8a93:      	lea	rdi, [rbp - 0x3f0]
+    8a9a:      	mov	rsi, rax
+    8a9d:      	mov	rbx, rax
+    8aa0:      	call	qword ptr [rip + 0x402a] # 0xcad0 <write+0xcad0>
+    8aa6:      	mov	edi, 0xa
+    8aab:      	mov	rsi, rbx
+    8aae:      	call	qword ptr [rip + 0x3fec] # 0xcaa0 <write+0xcaa0>
+    8ab4:      	mov	rdi, rbx
+    8ab7:      	call	qword ptr [rip + 0x3feb] # 0xcaa8 <write+0xcaa8>
+    8abd:      	mov	edi, dword ptr [rip + 0xdfe75] # 0xe8938 <PID>
+    8ac3:      	movabs	rbx, 0x9200000000
+    8acd:      	lea	r15, [rbp - 0x2f0]
+    8ad4:      	mov	ecx, 0x8
+    8ad9:      	movabs	r14, 0x324c4e454d534242
+    8ae3:      	mov	qword ptr [rbp - 0x2f0], 0x0
+    8aee:      	mov	rsi, rbx
+    8af1:      	mov	rdx, r15
+    8af4:      	call	0x9a80 <dbg_read>
+    8af9:      	cmp	qword ptr [rbp - 0x2f0], r14
+    8b00:      	jne	0x8b32 <main+0x312>
+    8b02:      	lea	rdi, [rip + 0x4385]     # 0xce8e <write+0xce8e>
+    8b09:      	lea	rsi, [rip + 0x4266]     # 0xcd76 <write+0xcd76>
+    8b10:      	call	qword ptr [rip + 0x3f7a] # 0xca90 <write+0xca90>
+    8b16:      	xor	ebx, ebx
+    8b18:      	test	rax, rax
+    8b1b:      	je	0x8943 <main+0x123>
+    8b21:      	lea	rdi, [rip + 0x4887]     # 0xd3af <write+0xd3af>
+    8b28:      	mov	esi, 0x26
+    8b2d:      	jmp	0x891b <main+0xfb>
+    8b32:      	mov	edi, dword ptr [rip + 0xdfe00] # 0xe8938 <PID>
+    8b38:      	lea	rdx, [rip + 0x419f]     # 0xccde <write+0xccde>
+    8b3f:      	mov	esi, 0x1
+    8b44:      	addr32		call	0x3c50 <kernel_dynlib_resolve>
+    8b4a:      	test	rax, rax
+    8b4d:      	jne	0x8b67 <main+0x347>
+    8b4f:      	mov	edi, dword ptr [rip + 0xdfde3] # 0xe8938 <PID>
+    8b55:      	lea	rdx, [rip + 0x4182]     # 0xccde <write+0xccde>
+    8b5c:      	mov	esi, 0x2001
+    8b61:      	addr32		call	0x3c50 <kernel_dynlib_resolve>
+    8b67:      	mov	edi, dword ptr [rip + 0xdfdcb] # 0xe8938 <PID>
+    8b6d:      	lea	rdx, [rip + 0x4dfc]     # 0xd970 <write+0xd970>
+    8b74:      	mov	esi, 0x1
+    8b79:      	mov	qword ptr [rbp - 0xb8], rax
+    8b80:      	addr32		call	0x3c50 <kernel_dynlib_resolve>
+    8b86:      	test	rax, rax
+    8b89:      	jne	0x8ba3 <main+0x383>
+    8b8b:      	mov	edi, dword ptr [rip + 0xdfda7] # 0xe8938 <PID>
+    8b91:      	lea	rdx, [rip + 0x4dd8]     # 0xd970 <write+0xd970>
+    8b98:      	mov	esi, 0x2001
+    8b9d:      	addr32		call	0x3c50 <kernel_dynlib_resolve>
+    8ba3:      	mov	edi, dword ptr [rip + 0xdfd8f] # 0xe8938 <PID>
+    8ba9:      	lea	rdx, [rip + 0x4ed7]     # 0xda87 <write+0xda87>
+    8bb0:      	mov	esi, 0x1
+    8bb5:      	mov	qword ptr [rbp - 0xc8], rax
+    8bbc:      	addr32		call	0x3c50 <kernel_dynlib_resolve>
+    8bc2:      	test	rax, rax
+    8bc5:      	jne	0x8bdf <main+0x3bf>
+    8bc7:      	mov	edi, dword ptr [rip + 0xdfd6b] # 0xe8938 <PID>
+    8bcd:      	lea	rdx, [rip + 0x4eb3]     # 0xda87 <write+0xda87>
+    8bd4:      	mov	esi, 0x2001
+    8bd9:      	addr32		call	0x3c50 <kernel_dynlib_resolve>
+    8bdf:      	lea	rdx, [rip + 0x534a]     # 0xdf30 <menu_elf_start>
+    8be6:      	mov	qword ptr [rbp - 0xc0], rax
+    8bed:      	mov	rcx, qword ptr [rdx + 0x20]
+    8bf1:      	movzx	edx, word ptr [rdx + 0x38]
+    8bf5:      	mov	qword ptr [rbp - 0xa8], rcx
+    8bfc:      	mov	qword ptr [rbp - 0xb0], rdx
+    8c03:      	test	rdx, rdx
+    8c06:      	je	0x8c4f <main+0x42f>
+    8c08:      	lea	rax, [rip + 0x5321]     # 0xdf30 <menu_elf_start>
+    8c0f:      	xor	r13d, r13d
+    8c12:      	add	rax, rcx
+    8c15:      	imul	rcx, rdx, 0x38
+    8c19:      	xor	edx, edx
+    8c1b:      	jmp	0x8c26 <main+0x406>
+    8c1d:      	add	rdx, 0x38
+    8c21:      	cmp	rcx, rdx
+    8c24:      	je	0x8c3f <main+0x41f>
+    8c26:      	cmp	dword ptr [rax + rdx], 0x1
+    8c2a:      	jne	0x8c1d <main+0x3fd>
+    8c2c:      	mov	rsi, qword ptr [rax + rdx + 0x28]
+    8c31:      	add	rsi, qword ptr [rax + rdx + 0x10]
+    8c36:      	cmp	rsi, r13
+    8c39:      	cmova	r13, rsi
+    8c3d:      	jmp	0x8c1d <main+0x3fd>
+    8c3f:      	add	r13d, 0x3fff
+    8c46:      	and	r13d, 0xffffc000
+    8c4d:      	jmp	0x8c52 <main+0x432>
+    8c4f:      	xor	r13d, r13d
+    8c52:      	mov	edi, dword ptr [rip + 0xdfce0] # 0xe8938 <PID>
+    8c58:      	mov	esi, r13d
+    8c5b:      	call	0x93d0 <dbg_alloc>
+    8c60:      	mov	edi, dword ptr [rip + 0xdfcd2] # 0xe8938 <PID>
+    8c66:      	mov	esi, 0x4000
+    8c6b:      	mov	qword ptr [rbp - 0x30], rax
+    8c6f:      	call	0x93d0 <dbg_alloc>
+    8c74:      	mov	edi, dword ptr [rip + 0xdfcbe] # 0xe8938 <PID>
+    8c7a:      	mov	esi, 0x10000
+    8c7f:      	mov	qword ptr [rbp - 0x38], rax
+    8c83:      	call	0x93d0 <dbg_alloc>
+    8c88:      	mov	edx, dword ptr [rip + 0xdfcaa] # 0xe8938 <PID>
+    8c8e:      	mov	r14, qword ptr [rip + 0x3e43] # 0xcad8 <write+0xcad8>
+    8c95:      	movabs	rcx, -0x4255fff100554434
+    8c9f:      	mov	r12d, 0xc
+    8ca5:      	mov	qword ptr [rbp - 0x40], rax
+    8ca9:      	mov	qword ptr [rbp - 0x80], rcx
+    8cad:      	mov	dword ptr [rbp - 0x78], 0x10
+    8cb4:      	mov	dword ptr [rbp - 0x2f0], edx
+    8cba:      	mov	qword ptr [rbp - 0x2ec], rbx
+    8cc1:      	lea	rbx, [rbp - 0x80]
+    8cc5:      	mov	dword ptr [rbp - 0x2e4], 0x4000
+    8ccf:      	test	r12d, r12d
+    8cd2:      	je	0x8cfa <main+0x4da>
+    8cd4:      	mov	edi, dword ptr [rip + 0xdf342] # 0xe801c <g_sock>
+    8cda:      	movsxd	rdx, r12d
+    8cdd:      	mov	rsi, rbx
+    8ce0:      	call	r14
+    8ce3:      	mov	ecx, eax
+    8ce5:      	sub	r12d, eax
+    8ce8:      	and	ecx, 0x7fffffff
+    8cee:      	add	rbx, rcx
+    8cf1:      	test	eax, eax
+    8cf3:      	jg	0x8ccf <main+0x4af>
+    8cf5:      	jmp	0x8dc5 <main+0x5a5>
+    8cfa:      	mov	r12, qword ptr [rbp - 0x30]
+    8cfe:      	mov	ebx, 0x10
+    8d03:      	test	ebx, ebx
+    8d05:      	je	0x8d36 <main+0x516>
+    8d07:      	mov	edi, dword ptr [rip + 0xdf30f] # 0xe801c <g_sock>
+    8d0d:      	movsxd	rdx, ebx
+    8d10:      	mov	rsi, r15
+    8d13:      	call	r14
+    8d16:      	mov	ecx, eax
+    8d18:      	sub	ebx, eax
+    8d1a:      	and	ecx, 0x7fffffff
+    8d20:      	add	r15, rcx
+    8d23:      	test	eax, eax
+    8d25:      	jg	0x8d03 <main+0x4e3>
+    8d27:      	mov	r14, qword ptr [rbp - 0x38]
+    8d2b:      	mov	r15, qword ptr [rbp - 0x40]
+    8d2f:      	xor	eax, eax
+    8d31:      	jmp	0x8dd3 <main+0x5b3>
+    8d36:      	mov	r15, qword ptr [rip + 0x3da3] # 0xcae0 <write+0xcae0>
+    8d3d:      	lea	rbx, [rbp - 0x80]
+    8d41:      	mov	r14d, 0x4
+    8d47:      	mov	dword ptr [rbp - 0x80], 0x0
+    8d4e:      	test	r14d, r14d
+    8d51:      	je	0x8d79 <main+0x559>
+    8d53:      	mov	edi, dword ptr [rip + 0xdf2c3] # 0xe801c <g_sock>
+    8d59:      	movsxd	rdx, r14d
+    8d5c:      	mov	rsi, rbx
+    8d5f:      	call	r15
+    8d62:      	mov	ecx, eax
+    8d64:      	sub	r14d, eax
+    8d67:      	and	ecx, 0x7fffffff
+    8d6d:      	add	rbx, rcx
+    8d70:      	test	eax, eax
+    8d72:      	jg	0x8d4e <main+0x52e>
+    8d74:      	xor	r14d, r14d
+    8d77:      	jmp	0x8d82 <main+0x562>
+    8d79:      	xor	eax, eax
+    8d7b:      	cmp	eax, dword ptr [rbp - 0x80]
+    8d7e:      	seto	r14b
+    8d82:      	lea	rbx, [rbp - 0x80]
+    8d86:      	mov	r12d, 0x8
+    8d8c:      	mov	qword ptr [rbp - 0x80], 0x0
+    8d94:      	test	r12d, r12d
+    8d97:      	je	0x8dba <main+0x59a>
+    8d99:      	mov	edi, dword ptr [rip + 0xdf27d] # 0xe801c <g_sock>
+    8d9f:      	movsxd	rdx, r12d
+    8da2:      	mov	rsi, rbx
+    8da5:      	call	r15
+    8da8:      	mov	ecx, eax
+    8daa:      	sub	r12d, eax
+    8dad:      	and	ecx, 0x7fffffff
+    8db3:      	add	rbx, rcx
+    8db6:      	test	eax, eax
+    8db8:      	jg	0x8d94 <main+0x574>
+    8dba:      	test	r14b, r14b
+    8dbd:      	je	0x8dc5 <main+0x5a5>
+    8dbf:      	mov	rax, qword ptr [rbp - 0x80]
+    8dc3:      	jmp	0x8dc7 <main+0x5a7>
+    8dc5:      	xor	eax, eax
+    8dc7:      	mov	r14, qword ptr [rbp - 0x38]
+    8dcb:      	mov	r12, qword ptr [rbp - 0x30]
+    8dcf:      	mov	r15, qword ptr [rbp - 0x40]
+    8dd3:      	mov	qword ptr [rbp - 0x88], rax
+    8dda:      	mov	qword ptr [rsp], rax
+    8dde:      	lea	rdx, [rip + 0x44da]     # 0xd2bf <write+0xd2bf>
+    8de5:      	lea	rdi, [rbp - 0x3f0]
+    8dec:      	mov	esi, 0x100
+    8df1:      	mov	rcx, r12
+    8df4:      	mov	r8, r14
+    8df7:      	mov	r9, r15
+    8dfa:      	xor	eax, eax
+    8dfc:      	call	qword ptr [rip + 0x3cc6] # 0xcac8 <write+0xcac8>
+    8e02:      	lea	rdi, [rip + 0x4085]     # 0xce8e <write+0xce8e>
+    8e09:      	lea	rsi, [rip + 0x3f66]     # 0xcd76 <write+0xcd76>
+    8e10:      	call	qword ptr [rip + 0x3c7a] # 0xca90 <write+0xca90>
+    8e16:      	test	rax, rax
+    8e19:      	je	0x8e45 <main+0x625>
+    8e1b:      	lea	rdi, [rbp - 0x3f0]
+    8e22:      	mov	rsi, rax
+    8e25:      	mov	rbx, rax
+    8e28:      	call	qword ptr [rip + 0x3ca2] # 0xcad0 <write+0xcad0>
+    8e2e:      	mov	edi, 0xa
+    8e33:      	mov	rsi, rbx
+    8e36:      	call	qword ptr [rip + 0x3c64] # 0xcaa0 <write+0xcaa0>
+    8e3c:      	mov	rdi, rbx
+    8e3f:      	call	qword ptr [rip + 0x3c63] # 0xcaa8 <write+0xcaa8>
+    8e45:      	test	r12, r12
+    8e48:      	setne	al
+    8e4b:      	test	r14, r14
+    8e4e:      	setne	cl
+    8e51:      	and	cl, al
+    8e53:      	test	r15, r15
+    8e56:      	setne	al
+    8e59:      	test	cl, al
+    8e5b:      	je	0x8e8f <main+0x66f>
+    8e5d:      	movabs	rax, 0x9200000000
+    8e67:      	cmp	qword ptr [rbp - 0x88], rax
+    8e6e:      	jne	0x8ec2 <main+0x6a2>
+    8e70:      	cmp	r14, 0x7f000001
+    8e77:      	jb	0x8ef5 <main+0x6d5>
+    8e79:      	lea	rdi, [rip + 0x494c]     # 0xd7cc <write+0xd7cc>
+    8e80:      	call	0x9370 <LOG>
+    8e85:      	mov	ebx, 0x5
+    8e8a:      	jmp	0x8943 <main+0x123>
+    8e8f:      	lea	rdi, [rip + 0x3ff8]     # 0xce8e <write+0xce8e>
+    8e96:      	lea	rsi, [rip + 0x3ed9]     # 0xcd76 <write+0xcd76>
+    8e9d:      	call	qword ptr [rip + 0x3bed] # 0xca90 <write+0xca90>
+    8ea3:      	mov	ebx, 0x3
+    8ea8:      	test	rax, rax
+    8eab:      	je	0x8943 <main+0x123>
+    8eb1:      	lea	rdi, [rip + 0x4c46]     # 0xdafe <write+0xdafe>
+    8eb8:      	mov	esi, 0xc
+    8ebd:      	jmp	0x891b <main+0xfb>
+    8ec2:      	lea	rdi, [rip + 0x3fc5]     # 0xce8e <write+0xce8e>
+    8ec9:      	lea	rsi, [rip + 0x3ea6]     # 0xcd76 <write+0xcd76>
+    8ed0:      	call	qword ptr [rip + 0x3bba] # 0xca90 <write+0xca90>
+    8ed6:      	mov	ebx, 0x4
+    8edb:      	test	rax, rax
+    8ede:      	je	0x8943 <main+0x123>
+    8ee4:      	lea	rdi, [rip + 0x4dd6]     # 0xdcc1 <write+0xdcc1>
+    8eeb:      	mov	esi, 0x3b
+    8ef0:      	jmp	0x891b <main+0xfb>
+    8ef5:      	mov	edi, dword ptr [rip + 0xdfa3d] # 0xe8938 <PID>
+    8efb:      	mov	rsi, r12
+    8efe:      	mov	edx, r13d
+    8f01:      	call	0x9520 <dbg_protect>
+    8f06:      	mov	edi, dword ptr [rip + 0xdfa2c] # 0xe8938 <PID>
+    8f0c:      	mov	rsi, r14
+    8f0f:      	mov	edx, 0x4000
+    8f14:      	call	0x9520 <dbg_protect>
+    8f19:      	mov	esi, r13d
+    8f1c:      	mov	edi, 0x1
+    8f21:      	mov	qword ptr [rbp - 0x88], rsi
+    8f28:      	call	qword ptr [rip + 0x3bba] # 0xcae8 <write+0xcae8>
+    8f2e:      	mov	rcx, qword ptr [rbp - 0xb0]
+    8f35:      	lea	r10, [rip + 0x4ff4]     # 0xdf30 <menu_elf_start>
+    8f3c:      	mov	r15, rax
+    8f3f:      	test	rcx, rcx
+    8f42:      	je	0x8f8d <main+0x76d>
+    8f44:      	mov	rax, qword ptr [rbp - 0xa8]
+    8f4b:      	imul	r14, rcx, 0x38
+    8f4f:      	xor	r12d, r12d
+    8f52:      	lea	rbx, [rax + r10 + 0x20]
+    8f57:      	jmp	0x8f62 <main+0x742>
+    8f59:      	add	r12, 0x38
+    8f5d:      	cmp	r14, r12
+    8f60:      	je	0x8f8d <main+0x76d>
+    8f62:      	cmp	dword ptr [rbx + r12 - 0x20], 0x1
+    8f68:      	jne	0x8f59 <main+0x739>
+    8f6a:      	mov	rdi, qword ptr [rbx + r12 - 0x10]
+    8f6f:      	mov	rsi, qword ptr [rbx + r12 - 0x18]
+    8f74:      	mov	rdx, qword ptr [rbx + r12]
+    8f78:      	add	rdi, r15
+    8f7b:      	add	rsi, r10
+    8f7e:      	call	qword ptr [rip + 0x3b6c] # 0xcaf0 <write+0xcaf0>
+    8f84:      	lea	r10, [rip + 0x4fa5]     # 0xdf30 <menu_elf_start>
+    8f8b:      	jmp	0x8f59 <main+0x739>
+    8f8d:      	movzx	eax, word ptr [r10 + 0x3c]
+    8f92:      	mov	r12, qword ptr [rbp - 0x30]
+    8f96:      	movabs	rbx, 0x9200000000
+    8fa0:      	movabs	r14, 0x324c4e454d534242
+    8faa:      	test	rax, rax
+    8fad:      	je	0x9002 <main+0x7e2>
+    8faf:      	mov	rcx, qword ptr [r10 + 0x28]
+    8fb3:      	xor	edx, edx
+    8fb5:      	add	rcx, r10
+    8fb8:      	jmp	0x8fc2 <main+0x7a2>
+    8fba:      	inc	rdx
+    8fbd:      	cmp	rdx, rax
+    8fc0:      	je	0x9002 <main+0x7e2>
+    8fc2:      	mov	rdi, rdx
+    8fc5:      	shl	rdi, 0x6
+    8fc9:      	cmp	dword ptr [rcx + rdi + 0x4], 0x4
+    8fce:      	jne	0x8fba <main+0x79a>
+    8fd0:      	mov	rsi, qword ptr [rcx + rdi + 0x18]
+    8fd5:      	mov	rdi, qword ptr [rcx + rdi + 0x20]
+    8fda:      	add	rdi, rsi
+    8fdd:      	jmp	0x8fe3 <main+0x7c3>
+    8fdf:      	add	rsi, 0x18
+    8fe3:      	cmp	rsi, rdi
+    8fe6:      	jae	0x8fba <main+0x79a>
+    8fe8:      	cmp	dword ptr [r10 + rsi + 0x8], 0x8
+    8fee:      	jne	0x8fdf <main+0x7bf>
+    8ff0:      	mov	r8, qword ptr [r10 + rsi + 0x10]
+    8ff5:      	mov	r9, qword ptr [r10 + rsi]
+    8ff9:      	add	r8, r12
+    8ffc:      	mov	qword ptr [r15 + r9], r8
+    9000:      	jmp	0x8fdf <main+0x7bf>
+    9002:      	mov	edi, dword ptr [rip + 0xdf930] # 0xe8938 <PID>
+    9008:      	mov	rsi, r12
+    900b:      	mov	rdx, r15
+    900e:      	mov	ecx, r13d
+    9011:      	call	0x9630 <dbg_write>
+    9016:      	mov	rdi, r15
+    9019:      	call	qword ptr [rip + 0x3a69] # 0xca88 <write+0xca88>
+    901f:      	mov	rax, qword ptr [rbp - 0x40]
+    9023:      	mov	edi, dword ptr [rip + 0xdf90f] # 0xe8938 <PID>
+    9029:      	lea	rsi, [rbx + 0x800]
+    9030:      	lea	rdx, [rbp - 0x2f0]
+    9037:      	mov	ecx, 0x8
+    903c:      	mov	qword ptr [rbp - 0x2f0], rax
+    9043:      	call	0x9630 <dbg_write>
+    9048:      	call	0x9780 <find_hud>
+    904d:      	mov	r13, rbx
+    9050:      	lea	rbx, [rbp - 0x3f0]
+    9057:      	mov	r15, rax
+    905a:      	mov	rcx, rax
+    905d:      	lea	rdx, [rip + 0x3d08]     # 0xcd6c <write+0xcd6c>
+    9064:      	mov	esi, 0x100
+    9069:      	xor	eax, eax
+    906b:      	mov	rdi, rbx
+    906e:      	call	qword ptr [rip + 0x3a54] # 0xcac8 <write+0xcac8>
+    9074:      	mov	rdi, rbx
+    9077:      	call	0x9370 <LOG>
+    907c:      	lea	rbx, [rbp - 0x2f0]
+    9083:      	mov	edx, 0x220
+    9088:      	xor	esi, esi
+    908a:      	mov	rdi, rbx
+    908d:      	call	qword ptr [rip + 0x3a65] # 0xcaf8 <write+0xcaf8>
+    9093:      	mov	rax, qword ptr [rbp - 0xb8]
+    909a:      	mov	rdx, qword ptr [rbp - 0x88]
+    90a1:      	mov	edi, dword ptr [rip + 0xdf891] # 0xe8938 <PID>
+    90a7:      	mov	qword ptr [rbp - 0x2f0], r14
+    90ae:      	mov	qword ptr [rbp - 0x2e0], 0x400000
+    90b9:      	mov	esi, 0xa7ea780
+    90be:      	mov	ecx, 0x8
+    90c3:      	mov	qword ptr [rbp - 0x80], 0x0
+    90cb:      	mov	qword ptr [rbp - 0x2d8], rax
+    90d2:      	mov	qword ptr [rbp - 0x2d0], r12
+    90d9:      	mov	qword ptr [rbp - 0x2c8], rdx
+    90e0:      	lea	rdx, [rbp - 0x80]
+    90e4:      	call	0x9a80 <dbg_read>
+    90e9:      	mov	r14, qword ptr [rbp - 0x80]
+    90ed:      	mov	edi, dword ptr [rip + 0xdf845] # 0xe8938 <PID>
+    90f3:      	mov	rsi, r13
+    90f6:      	mov	rdx, rbx
+    90f9:      	mov	ecx, 0x220
+    90fe:      	mov	qword ptr [rbp - 0x2c0], r14
+    9105:      	mov	qword ptr [rbp - 0x2b8], 0x1b53b30
+    9110:      	mov	qword ptr [rbp - 0x1f0], r15
+    9117:      	call	0x9630 <dbg_write>
+    911c:      	mov	edi, dword ptr [rip + 0xdf816] # 0xe8938 <PID>
+    9122:      	lea	rsi, [r12 + 0xcc130]
+    912a:      	lea	rdx, [rbp - 0x80]
+    912e:      	mov	ecx, 0x8
+    9133:      	mov	qword ptr [rbp - 0x80], r14
+    9137:      	call	0x9630 <dbg_write>
+    913c:      	mov	edi, dword ptr [rip + 0xdf7f6] # 0xe8938 <PID>
+    9142:      	lea	rsi, [r12 + 0xcc100]
+    914a:      	lea	rdx, [rbp - 0x80]
+    914e:      	mov	ecx, 0x8
+    9153:      	mov	qword ptr [rbp - 0x80], r13
+    9157:      	call	0x9630 <dbg_write>
+    915c:      	mov	rax, qword ptr [rbp - 0xc8]
+    9163:      	mov	edi, dword ptr [rip + 0xdf7cf] # 0xe8938 <PID>
+    9169:      	lea	rsi, [r12 + 0xcc138]
+    9171:      	lea	rdx, [rbp - 0x80]
+    9175:      	mov	ecx, 0x8
+    917a:      	mov	qword ptr [rbp - 0x80], rax
+    917e:      	call	0x9630 <dbg_write>
+    9183:      	mov	rax, qword ptr [rbp - 0xc0]
+    918a:      	mov	edi, dword ptr [rip + 0xdf7a8] # 0xe8938 <PID>
+    9190:      	lea	rsi, [r12 + 0xcc140]
+    9198:      	lea	rdx, [rbp - 0x80]
+    919c:      	mov	ecx, 0x8
+    91a1:      	mov	qword ptr [rbp - 0x80], rax
+    91a5:      	call	0x9630 <dbg_write>
+    91aa:      	mov	edi, dword ptr [rip + 0xdf788] # 0xe8938 <PID>
+    91b0:      	lea	rsi, [r12 + 0xcc120]
+    91b8:      	lea	rdx, [rbp - 0x80]
+    91bc:      	mov	ecx, 0x8
+    91c1:      	mov	qword ptr [rbp - 0x80], 0x1b53b30
+    91c9:      	call	0x9630 <dbg_write>
+    91ce:      	mov	edi, dword ptr [rip + 0xdf764] # 0xe8938 <PID>
+    91d4:      	lea	rax, [r12 + 0x10170]
+    91dc:      	lea	rdx, [rbp - 0x80]
+    91e0:      	mov	esi, 0xa7ea780
+    91e5:      	mov	ecx, 0x8
+    91ea:      	mov	qword ptr [rbp - 0x80], rax
+    91ee:      	call	0x9630 <dbg_write>
+    91f3:      	mov	edi, dword ptr [rip + 0xdf73f] # 0xe8938 <PID>
+    91f9:      	lea	rdx, [rbp - 0x80]
+    91fd:      	mov	esi, 0xa6caff0
+    9202:      	mov	ecx, 0x8
+    9207:      	mov	qword ptr [rbp - 0x80], 0x0
+    920f:      	call	0x9a80 <dbg_read>
+    9214:      	cmp	qword ptr [rbp - 0x80], 0x1b53b30
+    921c:      	je	0x922a <main+0xa0a>
+    921e:      	lea	rdi, [rip + 0x3907]     # 0xcb2c <write+0xcb2c>
+    9225:      	call	0x9370 <LOG>
+    922a:      	mov	edi, dword ptr [rip + 0xdf708] # 0xe8938 <PID>
+    9230:      	lea	rax, [r12 + 0xc4b0]
+    9238:      	lea	rdx, [rbp - 0x80]
+    923c:      	mov	esi, 0xa6caff0
+    9241:      	mov	ecx, 0x8
+    9246:      	mov	qword ptr [rbp - 0x80], rax
+    924a:      	call	0x9630 <dbg_write>
+    924f:      	mov	edi, dword ptr [rip + 0xdf6e3] # 0xe8938 <PID>
+    9255:      	lea	rdx, [rbp - 0x80]
+    9259:      	mov	esi, 0x707c1d0
+    925e:      	mov	ecx, 0x40
+    9263:      	call	0x9a80 <dbg_read>
+    9268:      	mov	r15d, 0xffffffff
+    926e:      	xor	eax, eax
+    9270:      	cmp	byte ptr [rbp + rax - 0x80], -0x18
+    9275:      	jne	0x928d <main+0xa6d>
+    9277:      	movsxd	rcx, dword ptr [rbp + rax - 0x7f]
+    927c:      	mov	rdx, -0x6c7b185
+    9283:      	sub	rdx, rcx
+    9286:      	cmp	rdx, rax
+    9289:      	cmove	r15d, eax
+    928d:      	cmp	rax, 0x39
+    9291:      	ja	0x929b <main+0xa7b>
+    9293:      	inc	rax
+    9296:      	test	r15d, r15d
+    9299:      	js	0x9270 <main+0xa50>
+    929b:      	test	r15d, r15d
+    929e:      	js	0x9345 <main+0xb25>
+    92a4:      	mov	rbx, qword ptr [rbp - 0x38]
+    92a8:      	mov	edi, dword ptr [rip + 0xdf68a] # 0xe8938 <PID>
+    92ae:      	movabs	rax, 0x5f0000003915ff57
+    92b8:      	lea	rdx, [rbp - 0xa0]
+    92bf:      	mov	ecx, 0xd
+    92c4:      	mov	byte ptr [rbp - 0x98], -0x17
+    92cb:      	mov	qword ptr [rbp - 0xa0], rax
+    92d2:      	mov	eax, 0x401043
+    92d7:      	sub	eax, ebx
+    92d9:      	mov	rsi, rbx
+    92dc:      	mov	dword ptr [rbp - 0x97], eax
+    92e2:      	call	0x9630 <dbg_write>
+    92e7:      	mov	edi, dword ptr [rip + 0xdf64b] # 0xe8938 <PID>
+    92ed:      	mov	rsi, rbx
+    92f0:      	add	r12, 0x1d0
+    92f7:      	lea	rdx, [rbp - 0x90]
+    92fe:      	mov	ecx, 0x8
+    9303:      	add	rsi, 0x40
+    9307:      	mov	qword ptr [rbp - 0x90], r12
+    930e:      	call	0x9630 <dbg_write>
+    9313:      	mov	edi, dword ptr [rip + 0xdf61f] # 0xe8938 <PID>
+    9319:      	sub	ebx, r15d
+    931c:      	add	r15d, 0x707c1d1
+    9323:      	lea	rdx, [rbp - 0x90]
+    932a:      	mov	ecx, 0x4
+    932f:      	add	ebx, 0xf8f83e2b
+    9335:      	mov	rsi, r15
+    9338:      	mov	dword ptr [rbp - 0x90], ebx
+    933e:      	call	0x9630 <dbg_write>
+    9343:      	jmp	0x9351 <main+0xb31>
+    9345:      	lea	rdi, [rip + 0x38bc]     # 0xcc08 <write+0xcc08>
+    934c:      	call	0x9370 <LOG>
+    9351:      	lea	rdi, [rip + 0x3e79]     # 0xd1d1 <write+0xd1d1>
+    9358:      	call	0x9370 <LOG>
+    935d:      	xor	ebx, ebx
+    935f:      	jmp	0x8943 <main+0x123>
+    9364:      	int3
+    9365:      	int3
+    9366:      	int3
+    9367:      	int3
+    9368:      	int3
+    9369:      	int3
+    936a:      	int3
+    936b:      	int3
+    936c:      	int3
+    936d:      	int3
+    936e:      	int3
+    936f:      	int3
+
+0000000000009370 <LOG>:
+    9370:      	push	rbp
+    9371:      	mov	rbp, rsp
+    9374:      	push	r14
+    9376:      	push	rbx
+    9377:      	mov	r14, rdi
+    937a:      	lea	rdi, [rip + 0x3b0d]     # 0xce8e <write+0xce8e>
+    9381:      	lea	rsi, [rip + 0x39ee]     # 0xcd76 <write+0xcd76>
+    9388:      	call	qword ptr [rip + 0x3702] # 0xca90 <write+0xca90>
+    938e:      	test	rax, rax
+    9391:      	je	0x93bd <LOG+0x4d>
+    9393:      	mov	rdi, r14
+    9396:      	mov	rsi, rax
+    9399:      	mov	rbx, rax
+    939c:      	call	qword ptr [rip + 0x372e] # 0xcad0 <write+0xcad0>
+    93a2:      	mov	edi, 0xa
+    93a7:      	mov	rsi, rbx
+    93aa:      	call	qword ptr [rip + 0x36f0] # 0xcaa0 <write+0xcaa0>
+    93b0:      	mov	rdi, rbx
+    93b3:      	pop	rbx
+    93b4:      	pop	r14
+    93b6:      	pop	rbp
+    93b7:      	jmp	qword ptr [rip + 0x36eb] # 0xcaa8 <write+0xcaa8>
+    93bd:      	pop	rbx
+    93be:      	pop	r14
+    93c0:      	pop	rbp
+    93c1:      	ret
+    93c2:      	int3
+    93c3:      	int3
+    93c4:      	int3
+    93c5:      	int3
+    93c6:      	int3
+    93c7:      	int3
+    93c8:      	int3
+    93c9:      	int3
+    93ca:      	int3
+    93cb:      	int3
+    93cc:      	int3
+    93cd:      	int3
+    93ce:      	int3
+    93cf:      	int3
+
+00000000000093d0 <dbg_alloc>:
+    93d0:      	push	rbp
+    93d1:      	mov	rbp, rsp
+    93d4:      	push	r15
+    93d6:      	push	r14
+    93d8:      	push	r12
+    93da:      	push	rbx
+    93db:      	sub	rsp, 0x20
+    93df:      	mov	r15, qword ptr [rip + 0x36f2] # 0xcad8 <write+0xcad8>
+    93e6:      	movabs	rax, -0x4255fff400554434
+    93f0:      	lea	rbx, [rbp - 0x30]
+    93f4:      	mov	r14d, 0xc
+    93fa:      	mov	dword ptr [rbp - 0x38], edi
+    93fd:      	mov	dword ptr [rbp - 0x34], esi
+    9400:      	mov	qword ptr [rbp - 0x30], rax
+    9404:      	mov	dword ptr [rbp - 0x28], 0x8
+    940b:      	nop	dword ptr [rax + rax]
+    9410:      	test	r14d, r14d
+    9413:      	je	0x9438 <dbg_alloc+0x68>
+    9415:      	mov	edi, dword ptr [rip + 0xdec01] # 0xe801c <g_sock>
+    941b:      	movsxd	rdx, r14d
+    941e:      	mov	rsi, rbx
+    9421:      	call	r15
+    9424:      	mov	ecx, eax
+    9426:      	sub	r14d, eax
+    9429:      	and	ecx, 0x7fffffff
+    942f:      	add	rbx, rcx
+    9432:      	test	eax, eax
+    9434:      	jg	0x9410 <dbg_alloc+0x40>
+    9436:      	jmp	0x94b6 <dbg_alloc+0xe6>
+    9438:      	lea	r14, [rbp - 0x38]
+    943c:      	mov	r12d, 0x8
+    9442:      	xor	ebx, ebx
+    9444:      	nop	word ptr cs:[rax + rax]
+    9450:      	test	r12d, r12d
+    9453:      	je	0x9478 <dbg_alloc+0xa8>
+    9455:      	mov	edi, dword ptr [rip + 0xdebc1] # 0xe801c <g_sock>
+    945b:      	movsxd	rdx, r12d
+    945e:      	mov	rsi, r14
+    9461:      	call	r15
+    9464:      	mov	ecx, eax
+    9466:      	sub	r12d, eax
+    9469:      	and	ecx, 0x7fffffff
+    946f:      	add	r14, rcx
+    9472:      	test	eax, eax
+    9474:      	jg	0x9450 <dbg_alloc+0x80>
+    9476:      	jmp	0x94b8 <dbg_alloc+0xe8>
+    9478:      	mov	r15, qword ptr [rip + 0x3661] # 0xcae0 <write+0xcae0>
+    947f:      	lea	rbx, [rbp - 0x30]
+    9483:      	mov	r14d, 0x4
+    9489:      	mov	dword ptr [rbp - 0x30], 0x0
+    9490:      	test	r14d, r14d
+    9493:      	je	0x94c8 <dbg_alloc+0xf8>
+    9495:      	mov	edi, dword ptr [rip + 0xdeb81] # 0xe801c <g_sock>
+    949b:      	movsxd	rdx, r14d
+    949e:      	mov	rsi, rbx
+    94a1:      	call	r15
+    94a4:      	mov	ecx, eax
+    94a6:      	sub	r14d, eax
+    94a9:      	and	ecx, 0x7fffffff
+    94af:      	add	rbx, rcx
+    94b2:      	test	eax, eax
+    94b4:      	jg	0x9490 <dbg_alloc+0xc0>
+    94b6:      	xor	ebx, ebx
+    94b8:      	mov	rax, rbx
+    94bb:      	add	rsp, 0x20
+    94bf:      	pop	rbx
+    94c0:      	pop	r12
+    94c2:      	pop	r14
+    94c4:      	pop	r15
+    94c6:      	pop	rbp
+    94c7:      	ret
+    94c8:      	xor	ebx, ebx
+    94ca:      	cmp	ebx, dword ptr [rbp - 0x30]
+    94cd:      	jno	0x94b8 <dbg_alloc+0xe8>
+    94cf:      	lea	r14, [rbp - 0x30]
+    94d3:      	mov	r12d, 0x8
+    94d9:      	xor	ebx, ebx
+    94db:      	mov	qword ptr [rbp - 0x30], 0x0
+    94e3:      	nop	word ptr cs:[rax + rax]
+    94f0:      	test	r12d, r12d
+    94f3:      	je	0x9518 <dbg_alloc+0x148>
+    94f5:      	mov	edi, dword ptr [rip + 0xdeb21] # 0xe801c <g_sock>
+    94fb:      	movsxd	rdx, r12d
+    94fe:      	mov	rsi, r14
+    9501:      	call	r15
+    9504:      	mov	ecx, eax
+    9506:      	sub	r12d, eax
+    9509:      	and	ecx, 0x7fffffff
+    950f:      	add	r14, rcx
+    9512:      	test	eax, eax
+    9514:      	jg	0x94f0 <dbg_alloc+0x120>
+    9516:      	jmp	0x94b8 <dbg_alloc+0xe8>
+    9518:      	mov	rbx, qword ptr [rbp - 0x30]
+    951c:      	jmp	0x94b8 <dbg_alloc+0xe8>
+    951e:      	int3
+    951f:      	int3
+
+0000000000009520 <dbg_protect>:
+    9520:      	push	rbp
+    9521:      	mov	rbp, rsp
+    9524:      	push	r15
+    9526:      	push	r14
+    9528:      	push	rbx
+    9529:      	sub	rsp, 0x28
+    952d:      	mov	r14, qword ptr [rip + 0x35a4] # 0xcad8 <write+0xcad8>
+    9534:      	movabs	rax, -0x4255fff700554434
+    953e:      	lea	rbx, [rbp - 0x24]
+    9542:      	mov	r15d, 0xc
+    9548:      	mov	dword ptr [rbp - 0x38], edi
+    954b:      	mov	qword ptr [rbp - 0x34], rsi
+    954f:      	mov	dword ptr [rbp - 0x2c], edx
+    9552:      	mov	dword ptr [rbp - 0x28], 0x7
+    9559:      	mov	qword ptr [rbp - 0x24], rax
+    955d:      	mov	dword ptr [rbp - 0x1c], 0x14
+    9564:      	nop	word ptr cs:[rax + rax]
+    9570:      	test	r15d, r15d
+    9573:      	je	0x9598 <dbg_protect+0x78>
+    9575:      	mov	edi, dword ptr [rip + 0xdeaa1] # 0xe801c <g_sock>
+    957b:      	movsxd	rdx, r15d
+    957e:      	mov	rsi, rbx
+    9581:      	call	r14
+    9584:      	mov	ecx, eax
+    9586:      	sub	r15d, eax
+    9589:      	and	ecx, 0x7fffffff
+    958f:      	add	rbx, rcx
+    9592:      	test	eax, eax
+    9594:      	jg	0x9570 <dbg_protect+0x50>
+    9596:      	jmp	0x9616 <dbg_protect+0xf6>
+    9598:      	lea	rbx, [rbp - 0x38]
+    959c:      	mov	r15d, 0x14
+    95a2:      	nop	word ptr cs:[rax + rax]
+    95b0:      	test	r15d, r15d
+    95b3:      	je	0x95d8 <dbg_protect+0xb8>
+    95b5:      	mov	edi, dword ptr [rip + 0xdea61] # 0xe801c <g_sock>
+    95bb:      	movsxd	rdx, r15d
+    95be:      	mov	rsi, rbx
+    95c1:      	call	r14
+    95c4:      	mov	ecx, eax
+    95c6:      	sub	r15d, eax
+    95c9:      	and	ecx, 0x7fffffff
+    95cf:      	add	rbx, rcx
+    95d2:      	test	eax, eax
+    95d4:      	jg	0x95b0 <dbg_protect+0x90>
+    95d6:      	jmp	0x9616 <dbg_protect+0xf6>
+    95d8:      	mov	r15, qword ptr [rip + 0x3501] # 0xcae0 <write+0xcae0>
+    95df:      	lea	rbx, [rbp - 0x24]
+    95e3:      	mov	r14d, 0x4
+    95e9:      	mov	dword ptr [rbp - 0x24], 0x0
+    95f0:      	test	r14d, r14d
+    95f3:      	je	0x9616 <dbg_protect+0xf6>
+    95f5:      	mov	edi, dword ptr [rip + 0xdea21] # 0xe801c <g_sock>
+    95fb:      	movsxd	rdx, r14d
+    95fe:      	mov	rsi, rbx
+    9601:      	call	r15
+    9604:      	mov	ecx, eax
+    9606:      	sub	r14d, eax
+    9609:      	and	ecx, 0x7fffffff
+    960f:      	add	rbx, rcx
+    9612:      	test	eax, eax
+    9614:      	jg	0x95f0 <dbg_protect+0xd0>
+    9616:      	add	rsp, 0x28
+    961a:      	pop	rbx
+    961b:      	pop	r14
+    961d:      	pop	r15
+    961f:      	pop	rbp
+    9620:      	ret
+    9621:      	int3
+    9622:      	int3
+    9623:      	int3
+    9624:      	int3
+    9625:      	int3
+    9626:      	int3
+    9627:      	int3
+    9628:      	int3
+    9629:      	int3
+    962a:      	int3
+    962b:      	int3
+    962c:      	int3
+    962d:      	int3
+    962e:      	int3
+    962f:      	int3
+
+0000000000009630 <dbg_write>:
+    9630:      	push	rbp
+    9631:      	mov	rbp, rsp
+    9634:      	push	r15
+    9636:      	push	r14
+    9638:      	push	r13
+    963a:      	push	r12
+    963c:      	push	rbx
+    963d:      	sub	rsp, 0x28
+    9641:      	mov	r12, qword ptr [rip + 0x3490] # 0xcad8 <write+0xcad8>
+    9648:      	movabs	rax, -0x4255fffc00554434
+    9652:      	mov	ebx, ecx
+    9654:      	mov	r14, rdx
+    9657:      	lea	r15, [rbp - 0x34]
+    965b:      	mov	r13d, 0xc
+    9661:      	mov	dword ptr [rbp - 0x44], edi
+    9664:      	mov	qword ptr [rbp - 0x40], rsi
+    9668:      	mov	dword ptr [rbp - 0x38], ecx
+    966b:      	mov	qword ptr [rbp - 0x34], rax
+    966f:      	mov	dword ptr [rbp - 0x2c], 0x10
+    9676:      	nop	word ptr cs:[rax + rax]
+    9680:      	test	r13d, r13d
+    9683:      	je	0x96ab <dbg_write+0x7b>
+    9685:      	mov	edi, dword ptr [rip + 0xde991] # 0xe801c <g_sock>
+    968b:      	movsxd	rdx, r13d
+    968e:      	mov	rsi, r15
+    9691:      	call	r12
+    9694:      	mov	ecx, eax
+    9696:      	sub	r13d, eax
+    9699:      	and	ecx, 0x7fffffff
+    969f:      	add	r15, rcx
+    96a2:      	test	eax, eax
+    96a4:      	jg	0x9680 <dbg_write+0x50>
+    96a6:      	jmp	0x976b <dbg_write+0x13b>
+    96ab:      	lea	r15, [rbp - 0x44]
+    96af:      	mov	r13d, 0x10
+    96b5:      	nop	word ptr cs:[rax + rax]
+    96c0:      	test	r13d, r13d
+    96c3:      	je	0x96eb <dbg_write+0xbb>
+    96c5:      	mov	edi, dword ptr [rip + 0xde951] # 0xe801c <g_sock>
+    96cb:      	movsxd	rdx, r13d
+    96ce:      	mov	rsi, r15
+    96d1:      	call	r12
+    96d4:      	mov	ecx, eax
+    96d6:      	sub	r13d, eax
+    96d9:      	and	ecx, 0x7fffffff
+    96df:      	add	r15, rcx
+    96e2:      	test	eax, eax
+    96e4:      	jg	0x96c0 <dbg_write+0x90>
+    96e6:      	jmp	0x976b <dbg_write+0x13b>
+    96eb:      	lea	r15, [rbp - 0x34]
+    96ef:      	mov	r13d, 0x4
+    96f5:      	mov	dword ptr [rbp - 0x34], 0x0
+    96fc:      	nop	dword ptr [rax]
+    9700:      	test	r13d, r13d
+    9703:      	je	0x972b <dbg_write+0xfb>
+    9705:      	mov	edi, dword ptr [rip + 0xde911] # 0xe801c <g_sock>
+    970b:      	movsxd	rdx, r13d
+    970e:      	mov	rsi, r15
+    9711:      	call	qword ptr [rip + 0x33c9] # 0xcae0 <write+0xcae0>
+    9717:      	mov	ecx, eax
+    9719:      	sub	r13d, eax
+    971c:      	and	ecx, 0x7fffffff
+    9722:      	add	r15, rcx
+    9725:      	test	eax, eax
+    9727:      	jg	0x9700 <dbg_write+0xd0>
+    9729:      	jmp	0x976b <dbg_write+0x13b>
+    972b:      	xor	eax, eax
+    972d:      	cmp	eax, dword ptr [rbp - 0x34]
+    9730:      	jno	0x976b <dbg_write+0x13b>
+    9732:      	nop	word ptr cs:[rax + rax]
+    9740:      	test	ebx, ebx
+    9742:      	je	0x9766 <dbg_write+0x136>
+    9744:      	mov	edi, dword ptr [rip + 0xde8d2] # 0xe801c <g_sock>
+    974a:      	movsxd	rdx, ebx
+    974d:      	mov	rsi, r14
+    9750:      	call	r12
+    9753:      	mov	ecx, eax
+    9755:      	sub	ebx, eax
+    9757:      	and	ecx, 0x7fffffff
+    975d:      	add	r14, rcx
+    9760:      	test	eax, eax
+    9762:      	jg	0x9740 <dbg_write+0x110>
+    9764:      	jmp	0x976b <dbg_write+0x13b>
+    9766:      	call	0x9bc0 <dbg_status>
+    976b:      	add	rsp, 0x28
+    976f:      	pop	rbx
+    9770:      	pop	r12
+    9772:      	pop	r13
+    9774:      	pop	r14
+    9776:      	pop	r15
+    9778:      	pop	rbp
+    9779:      	ret
+    977a:      	int3
+    977b:      	int3
+    977c:      	int3
+    977d:      	int3
+    977e:      	int3
+    977f:      	int3
+
+0000000000009780 <find_hud>:
+    9780:      	push	rbp
+    9781:      	mov	rbp, rsp
+    9784:      	push	r15
+    9786:      	push	r14
+    9788:      	push	r13
+    978a:      	push	r12
+    978c:      	push	rbx
+    978d:      	sub	rsp, 0xa8
+    9794:      	mov	edi, dword ptr [rip + 0xdf19e] # 0xe8938 <PID>
+    979a:      	lea	rdx, [rbp - 0xd0]
+    97a1:      	mov	esi, 0xeb6f4d0
+    97a6:      	mov	ecx, 0x8
+    97ab:      	mov	qword ptr [rbp - 0xd0], 0x0
+    97b6:      	call	0x9a80 <dbg_read>
+    97bb:      	mov	rbx, qword ptr [rbp - 0xd0]
+    97c2:      	test	rbx, rbx
+    97c5:      	je	0x9a6b <find_hud+0x2eb>
+    97cb:      	mov	edi, dword ptr [rip + 0xdf167] # 0xe8938 <PID>
+    97d1:      	lea	rsi, [rbx + 0x1c]
+    97d5:      	lea	rdx, [rbp - 0x34]
+    97d9:      	mov	ecx, 0x4
+    97de:      	mov	dword ptr [rbp - 0x34], 0x0
+    97e5:      	call	0x9a80 <dbg_read>
+    97ea:      	mov	edi, dword ptr [rip + 0xdf148] # 0xe8938 <PID>
+    97f0:      	add	rbx, 0x20
+    97f4:      	lea	rdx, [rbp - 0xd0]
+    97fb:      	mov	ecx, 0x8
+    9800:      	mov	qword ptr [rbp - 0xd0], 0x0
+    980b:      	mov	rsi, rbx
+    980e:      	call	0x9a80 <dbg_read>
+    9813:      	cmp	dword ptr [rbp - 0x34], 0x0
+    9817:      	je	0x9a6b <find_hud+0x2eb>
+    981d:      	mov	rbx, qword ptr [rbp - 0xd0]
+    9824:      	lea	r15, [rbp - 0xd0]
+    982b:      	xor	r12d, r12d
+    982e:      	mov	qword ptr [rbp - 0x48], 0x0
+    9836:      	mov	qword ptr [rbp - 0x40], 0x0
+    983e:      	nop
+    9840:      	mov	r13d, dword ptr [rip + 0xdf0f1] # 0xe8938 <PID>
+    9847:      	mov	rsi, rbx
+    984a:      	mov	rdx, r15
+    984d:      	mov	ecx, 0x8
+    9852:      	mov	qword ptr [rbp - 0xd0], 0x0
+    985d:      	mov	edi, r13d
+    9860:      	call	0x9a80 <dbg_read>
+    9865:      	mov	rsi, qword ptr [rbp - 0xd0]
+    986c:      	mov	eax, 0x1348
+    9871:      	mov	edi, r13d
+    9874:      	mov	rdx, r15
+    9877:      	mov	ecx, 0x8
+    987c:      	mov	qword ptr [rbp - 0xd0], 0x0
+    9887:      	add	rsi, rax
+    988a:      	call	0x9a80 <dbg_read>
+    988f:      	mov	r14, qword ptr [rbp - 0xd0]
+    9896:      	test	r14, r14
+    9899:      	je	0x9a40 <find_hud+0x2c0>
+    989f:      	mov	edi, dword ptr [rip + 0xdf093] # 0xe8938 <PID>
+    98a5:      	lea	rsi, [r14 + 0xc0]
+    98ac:      	mov	rdx, r15
+    98af:      	mov	ecx, 0x8
+    98b4:      	mov	qword ptr [rbp - 0xd0], 0x0
+    98bf:      	call	0x9a80 <dbg_read>
+    98c4:      	mov	r13, qword ptr [rbp - 0xd0]
+    98cb:      	test	r13, r13
+    98ce:      	je	0x9a40 <find_hud+0x2c0>
+    98d4:      	mov	edi, dword ptr [rip + 0xdf05e] # 0xe8938 <PID>
+    98da:      	lea	rsi, [r13 + 0x48]
+    98de:      	mov	rdx, r15
+    98e1:      	mov	ecx, 0x8
+    98e6:      	mov	qword ptr [rbp - 0xd0], 0x0
+    98f1:      	call	0x9a80 <dbg_read>
+    98f6:      	mov	rsi, qword ptr [rbp - 0xd0]
+    98fd:      	test	rsi, rsi
+    9900:      	je	0x9a40 <find_hud+0x2c0>
+    9906:      	mov	r15d, dword ptr [rip + 0xdf02b] # 0xe8938 <PID>
+    990d:      	add	rsi, 0x68
+    9911:      	lea	rdx, [rbp - 0xd0]
+    9918:      	mov	ecx, 0x8
+    991d:      	mov	qword ptr [rbp - 0xd0], 0x0
+    9928:      	mov	edi, r15d
+    992b:      	call	0x9a80 <dbg_read>
+    9930:      	mov	rsi, qword ptr [rbp - 0xd0]
+    9937:      	mov	edi, r15d
+    993a:      	lea	r15, [rbp - 0xd0]
+    9941:      	mov	ecx, 0x80
+    9946:      	mov	rdx, r15
+    9949:      	call	0x9a80 <dbg_read>
+    994e:      	mov	rdi, r15
+    9951:      	lea	rsi, [rip + 0x3bcb]     # 0xd523 <write+0xd523>
+    9958:      	mov	byte ptr [rbp - 0x51], 0x0
+    995c:      	call	qword ptr [rip + 0x319e] # 0xcb00 <write+0xcb00>
+    9962:      	test	rax, rax
+    9965:      	je	0x9a40 <find_hud+0x2c0>
+    996b:      	mov	r15d, dword ptr [rip + 0xdefc6] # 0xe8938 <PID>
+    9972:      	add	r13, 0x58
+    9976:      	mov	ecx, 0x8
+    997b:      	mov	qword ptr [rbp - 0x30], 0x0
+    9983:      	mov	rsi, r13
+    9986:      	lea	r13, [rbp - 0x30]
+    998a:      	mov	rdx, r13
+    998d:      	mov	edi, r15d
+    9990:      	call	0x9a80 <dbg_read>
+    9995:      	mov	rsi, qword ptr [rbp - 0x30]
+    9999:      	mov	eax, 0xd8
+    999e:      	mov	edi, r15d
+    99a1:      	mov	rdx, r13
+    99a4:      	mov	ecx, 0x8
+    99a9:      	mov	qword ptr [rbp - 0x30], 0x0
+    99b1:      	add	rsi, rax
+    99b4:      	call	0x9a80 <dbg_read>
+    99b9:      	mov	rsi, qword ptr [rbp - 0x30]
+    99bd:      	xor	r15d, r15d
+    99c0:      	test	rsi, rsi
+    99c3:      	je	0x9a0f <find_hud+0x28f>
+    99c5:      	mov	edi, dword ptr [rip + 0xdef6d] # 0xe8938 <PID>
+    99cb:      	mov	rdx, r13
+    99ce:      	mov	ecx, 0x8
+    99d3:      	mov	qword ptr [rbp - 0x30], 0x0
+    99db:      	call	0x9a80 <dbg_read>
+    99e0:      	mov	rsi, qword ptr [rbp - 0x30]
+    99e4:      	test	rsi, rsi
+    99e7:      	je	0x9a0f <find_hud+0x28f>
+    99e9:      	mov	edi, dword ptr [rip + 0xdef49] # 0xe8938 <PID>
+    99ef:      	add	rsi, 0xe0
+    99f6:      	mov	rdx, r13
+    99f9:      	mov	ecx, 0x8
+    99fe:      	mov	qword ptr [rbp - 0x30], 0x0
+    9a06:      	call	0x9a80 <dbg_read>
+    9a0b:      	mov	r15d, dword ptr [rbp - 0x30]
+    9a0f:      	mov	rax, qword ptr [rbp - 0x48]
+    9a13:      	mov	rcx, qword ptr [rbp - 0x40]
+    9a17:      	cmp	r15d, eax
+    9a1a:      	cmova	eax, r15d
+    9a1e:      	cmovae	rcx, r14
+    9a22:      	lea	r15, [rbp - 0xd0]
+    9a29:      	mov	qword ptr [rbp - 0x48], rax
+    9a2d:      	mov	qword ptr [rbp - 0x40], rcx
+    9a31:      	nop	word ptr cs:[rax + rax]
+    9a40:      	mov	ecx, dword ptr [rbp - 0x34]
+    9a43:      	lea	rax, [r12 + 0x1]
+    9a48:      	cmp	rax, rcx
+    9a4b:      	jae	0x9a5e <find_hud+0x2de>
+    9a4d:      	add	rbx, 0x8
+    9a51:      	cmp	r12, 0x3f
+    9a55:      	mov	r12, rax
+    9a58:      	jb	0x9840 <find_hud+0xc0>
+    9a5e:      	xor	eax, eax
+    9a60:      	cmp	dword ptr [rbp - 0x48], 0xa
+    9a64:      	cmovae	rax, qword ptr [rbp - 0x40]
+    9a69:      	jmp	0x9a6d <find_hud+0x2ed>
+    9a6b:      	xor	eax, eax
+    9a6d:      	add	rsp, 0xa8
+    9a74:      	pop	rbx
+    9a75:      	pop	r12
+    9a77:      	pop	r13
+    9a79:      	pop	r14
+    9a7b:      	pop	r15
+    9a7d:      	pop	rbp
+    9a7e:      	ret
+    9a7f:      	int3
+
+0000000000009a80 <dbg_read>:
+    9a80:      	push	rbp
+    9a81:      	mov	rbp, rsp
+    9a84:      	push	r15
+    9a86:      	push	r14
+    9a88:      	push	r13
+    9a8a:      	push	r12
+    9a8c:      	push	rbx
+    9a8d:      	sub	rsp, 0x28
+    9a91:      	mov	r12, qword ptr [rip + 0x3040] # 0xcad8 <write+0xcad8>
+    9a98:      	movabs	rax, -0x4255fffd00554434
+    9aa2:      	mov	ebx, ecx
+    9aa4:      	mov	r14, rdx
+    9aa7:      	lea	r15, [rbp - 0x34]
+    9aab:      	mov	r13d, 0xc
+    9ab1:      	mov	dword ptr [rbp - 0x44], edi
+    9ab4:      	mov	qword ptr [rbp - 0x40], rsi
+    9ab8:      	mov	dword ptr [rbp - 0x38], ecx
+    9abb:      	mov	qword ptr [rbp - 0x34], rax
+    9abf:      	mov	dword ptr [rbp - 0x2c], 0x10
+    9ac6:      	nop	word ptr cs:[rax + rax]
+    9ad0:      	test	r13d, r13d
+    9ad3:      	je	0x9afb <dbg_read+0x7b>
+    9ad5:      	mov	edi, dword ptr [rip + 0xde541] # 0xe801c <g_sock>
+    9adb:      	movsxd	rdx, r13d
+    9ade:      	mov	rsi, r15
+    9ae1:      	call	r12
+    9ae4:      	mov	ecx, eax
+    9ae6:      	sub	r13d, eax
+    9ae9:      	and	ecx, 0x7fffffff
+    9aef:      	add	r15, rcx
+    9af2:      	test	eax, eax
+    9af4:      	jg	0x9ad0 <dbg_read+0x50>
+    9af6:      	jmp	0x9ba4 <dbg_read+0x124>
+    9afb:      	lea	r15, [rbp - 0x44]
+    9aff:      	mov	r13d, 0x10
+    9b05:      	nop	word ptr cs:[rax + rax]
+    9b10:      	test	r13d, r13d
+    9b13:      	je	0x9b38 <dbg_read+0xb8>
+    9b15:      	mov	edi, dword ptr [rip + 0xde501] # 0xe801c <g_sock>
+    9b1b:      	movsxd	rdx, r13d
+    9b1e:      	mov	rsi, r15
+    9b21:      	call	r12
+    9b24:      	mov	ecx, eax
+    9b26:      	sub	r13d, eax
+    9b29:      	and	ecx, 0x7fffffff
+    9b2f:      	add	r15, rcx
+    9b32:      	test	eax, eax
+    9b34:      	jg	0x9b10 <dbg_read+0x90>
+    9b36:      	jmp	0x9ba4 <dbg_read+0x124>
+    9b38:      	mov	r12, qword ptr [rip + 0x2fa1] # 0xcae0 <write+0xcae0>
+    9b3f:      	lea	r15, [rbp - 0x34]
+    9b43:      	mov	r13d, 0x4
+    9b49:      	mov	dword ptr [rbp - 0x34], 0x0
+    9b50:      	test	r13d, r13d
+    9b53:      	je	0x9b78 <dbg_read+0xf8>
+    9b55:      	mov	edi, dword ptr [rip + 0xde4c1] # 0xe801c <g_sock>
+    9b5b:      	movsxd	rdx, r13d
+    9b5e:      	mov	rsi, r15
+    9b61:      	call	r12
+    9b64:      	mov	ecx, eax
+    9b66:      	sub	r13d, eax
+    9b69:      	and	ecx, 0x7fffffff
+    9b6f:      	add	r15, rcx
+    9b72:      	test	eax, eax
+    9b74:      	jg	0x9b50 <dbg_read+0xd0>
+    9b76:      	jmp	0x9ba4 <dbg_read+0x124>
+    9b78:      	xor	eax, eax
+    9b7a:      	cmp	eax, dword ptr [rbp - 0x34]
+    9b7d:      	jno	0x9ba4 <dbg_read+0x124>
+    9b7f:      	nop
+    9b80:      	test	ebx, ebx
+    9b82:      	je	0x9ba4 <dbg_read+0x124>
+    9b84:      	mov	edi, dword ptr [rip + 0xde492] # 0xe801c <g_sock>
+    9b8a:      	movsxd	rdx, ebx
+    9b8d:      	mov	rsi, r14
+    9b90:      	call	r12
+    9b93:      	mov	ecx, eax
+    9b95:      	sub	ebx, eax
+    9b97:      	and	ecx, 0x7fffffff
+    9b9d:      	add	r14, rcx
+    9ba0:      	test	eax, eax
+    9ba2:      	jg	0x9b80 <dbg_read+0x100>
+    9ba4:      	add	rsp, 0x28
+    9ba8:      	pop	rbx
+    9ba9:      	pop	r12
+    9bab:      	pop	r13
+    9bad:      	pop	r14
+    9baf:      	pop	r15
+    9bb1:      	pop	rbp
+    9bb2:      	ret
+    9bb3:      	int3
+    9bb4:      	int3
+    9bb5:      	int3
+    9bb6:      	int3
+    9bb7:      	int3
+    9bb8:      	int3
+    9bb9:      	int3
+    9bba:      	int3
+    9bbb:      	int3
+    9bbc:      	int3
+    9bbd:      	int3
+    9bbe:      	int3
+    9bbf:      	int3
+
+0000000000009bc0 <dbg_status>:
+    9bc0:      	push	rbp
+    9bc1:      	mov	rbp, rsp
+    9bc4:      	push	r15
+    9bc6:      	push	r14
+    9bc8:      	push	rbx
+    9bc9:      	push	rax
+    9bca:      	mov	r15, qword ptr [rip + 0x2f0f] # 0xcae0 <write+0xcae0>
+    9bd1:      	lea	rbx, [rbp - 0x1c]
+    9bd5:      	mov	r14d, 0x4
+    9bdb:      	mov	dword ptr [rbp - 0x1c], 0x0
+    9be2:      	nop	word ptr cs:[rax + rax]
+    9bf0:      	test	r14d, r14d
+    9bf3:      	je	0x9c1d <dbg_status+0x5d>
+    9bf5:      	mov	edi, dword ptr [rip + 0xde421] # 0xe801c <g_sock>
+    9bfb:      	movsxd	rdx, r14d
+    9bfe:      	mov	rsi, rbx
+    9c01:      	call	r15
+    9c04:      	mov	ecx, eax
+    9c06:      	sub	r14d, eax
+    9c09:      	and	ecx, 0x7fffffff
+    9c0f:      	add	rbx, rcx
+    9c12:      	test	eax, eax
+    9c14:      	jg	0x9bf0 <dbg_status+0x30>
+    9c16:      	mov	eax, 0xffffffff
+    9c1b:      	jmp	0x9c29 <dbg_status+0x69>
+    9c1d:      	xor	ecx, ecx
+    9c1f:      	xor	eax, eax
+    9c21:      	cmp	ecx, dword ptr [rbp - 0x1c]
+    9c24:      	setno	al
+    9c27:      	neg	eax
+    9c29:      	add	rsp, 0x8
+    9c2d:      	pop	rbx
+    9c2e:      	pop	r14
+    9c30:      	pop	r15
+    9c32:      	pop	rbp
+    9c33:      	ret
