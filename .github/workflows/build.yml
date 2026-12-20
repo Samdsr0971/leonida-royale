@@ -1,0 +1,61 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build fa + ar ELFs
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 lld-18 llvm-18 wget unzip python3
+
+      - name: Download ps5-payload-sdk
+        run: |
+          wget https://github.com/ps5-payload-dev/sdk/releases/latest/download/ps5-payload-sdk.zip
+          sudo unzip -q ps5-payload-sdk.zip -d /opt
+          test -f /opt/ps5-payload-sdk/toolchain/prospero.mk
+
+      - name: Build menu and loader (fa + ar)
+        env:
+          PS5_PAYLOAD_SDK: /opt/ps5-payload-sdk
+        run: |
+          build_lang() {
+            lang="$1"
+            menu_lang="$2"
+            echo "=== Building LeonidaRoyale-$lang.elf (MENU_LANG=$menu_lang) ==="
+            make -C LeonidaMenu clean
+            make -C LeonidaMenu CLANG="clang-18 -DMENU_LANG=$menu_lang" LD=ld.lld-18
+            make -C LeonidaLoader clean
+            make -C LeonidaLoader PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+            cp LeonidaLoader/LeonidaLoader.elf "LeonidaRoyale-$lang.elf"
+          }
+          build_lang fa 1
+          build_lang ar 2
+          ls -lh LeonidaRoyale-fa.elf LeonidaRoyale-ar.elf
+
+      - name: Upload LeonidaRoyale-fa.elf
+        uses: actions/upload-artifact@v4
+        with:
+          name: LeonidaRoyale-fa.elf
+          path: LeonidaRoyale-fa.elf
+          if-no-files-found: error
+
+      - name: Upload LeonidaRoyale-ar.elf
+        uses: actions/upload-artifact@v4
+        with:
+          name: LeonidaRoyale-ar.elf
+          path: LeonidaRoyale-ar.elf
+          if-no-files-found: error
